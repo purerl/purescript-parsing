@@ -23,7 +23,6 @@ import Prelude
 import Data.CodePoint.Unicode (isAlpha, isAlphaNum, isDecDigit, isHexDigit, isLower, isOctDigit, isSpace, isUpper)
 import Data.Int as Data.Int
 import Data.Maybe (Maybe(..))
-import Data.Number (infinity, nan)
 import Data.Number as Data.Number
 import Data.String (CodePoint)
 import Data.String.CodePoints (codePointFromChar)
@@ -88,11 +87,14 @@ number :: forall m. Monad m => ParserT String m Number
 -- So this needs improvement.
 number =
   choice
-    [ Parser.String.string "Infinity" *> pure infinity
-    , Parser.String.string "+Infinity" *> pure infinity
-    , Parser.String.string "-Infinity" *> pure (negate infinity)
-    , Parser.String.string "NaN" *> pure nan
-    , do
+    [ 
+      -- Sadly erlang numbers have none of these things
+    --   Parser.String.string "Infinity" *> pure infinity
+    -- , Parser.String.string "+Infinity" *> pure infinity
+    -- , Parser.String.string "-Infinity" *> pure (negate infinity)
+    -- , Parser.String.string "NaN" *> pure nan
+    -- , 
+    do
         Tuple section _ <- Parser.String.match do
           _ <- Parser.String.oneOf [ '+', '-', '.', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9' ]
           skipMany $ Parser.String.oneOf [ 'e', 'E', '+', '-', '.', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9' ]
